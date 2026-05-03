@@ -31,9 +31,13 @@ exports/
 # Editeurs
 .vscode/
 .idea/
+.claude/
 *.swp
 .DS_Store
 Thumbs.db
+*.tsbuildinfo
+frontend/vite.config.d.ts
+frontend/vite.config.js
 
 # Env
 .env
