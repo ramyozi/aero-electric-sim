@@ -1,0 +1,14 @@
+flowchart TD
+    A[Init session] --> B{Segment courant}
+    B --> C[Interpolation altitude / vitesse]
+    C --> D[Calcul P_required<br/>polaire parabolique]
+    D --> E[Limitation par manette]
+    E --> F[Moteur :<br/>η = f(charge), T°, P_elec]
+    F --> G[Batterie :<br/>OCV, R, SoC, T°]
+    G --> H[EMA P_avg]
+    H --> I[Endurance = E_restante / P_avg]
+    I --> J[TelemetryFrame]
+    J --> K{SoC > 0<br/>et t < T_total ?}
+    K -- oui --> L[t += dt]
+    L --> B
+    K -- non --> M[Fin simulation]

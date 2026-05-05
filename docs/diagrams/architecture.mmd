@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph Frontend["Frontend (React + Vite + Tailwind)"]
+        UI[Dashboard]
+        Charts[Recharts]
+        Hook[useTelemetryStream]
+        UI --> Charts
+        UI --> Hook
+    end
+
+    subgraph Backend["Backend (FastAPI)"]
+        REST[API REST /api]
+        WS[WebSocket /ws]
+        SM[SessionManager]
+        ENG[SimulationEngine]
+        DB[(SQLite)]
+        REST --> SM
+        WS --> SM
+        SM --> ENG
+        SM --> DB
+    end
+
+    subgraph Sim["Simulation"]
+        AERO[Aérodynamique]
+        BAT[Batterie Li-Ion]
+        MOT[Moteur électrique]
+        PROF[Profil de vol]
+        ENG --> AERO
+        ENG --> BAT
+        ENG --> MOT
+        ENG --> PROF
+    end
+
+    Hook -- "ws://.../ws/sessions/{id}" --> WS
+    UI -- "POST/GET /api/..." --> REST

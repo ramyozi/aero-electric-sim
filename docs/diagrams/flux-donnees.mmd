@@ -1,0 +1,38 @@
+sequenceDiagram
+    autonumber
+    participant U as Utilisateur
+    participant FE as Frontend (React)
+    participant API as FastAPI
+    participant SM as SessionManager
+    participant SE as SimulationEngine
+    participant DB as SQLite
+
+    U->>FE: Choisit profil + paramètres
+    FE->>API: POST /api/sessions
+    API->>SM: create(params)
+    SM-->>API: session id
+    API-->>FE: id
+
+    U->>FE: Clique "Démarrer"
+    FE->>API: POST /api/sessions/{id}/start
+    API->>SM: start(id)
+    SM->>SE: instancie + boucle async
+
+    FE->>API: WS /ws/sessions/{id}
+    API->>SM: subscribe(listener)
+
+    loop chaque tick (1 / tick_hz)
+        SE->>SE: step(dt)
+        SE-->>SM: TelemetryFrame
+        SM-->>FE: JSON via WebSocket
+        FE->>FE: maj graphiques + KPI
+    end
+
+    U->>FE: Clique "Sauvegarder"
+    FE->>API: POST /api/sessions/{id}/persist
+    API->>SM: snapshot frames
+    SM->>DB: INSERT session
+
+    U->>FE: Clique "Export JSON"
+    FE->>API: GET /api/sessions/{id}/export
+    API-->>FE: download session_{id}.json
