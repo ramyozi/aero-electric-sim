@@ -39,8 +39,8 @@ class MotorState:
 class Motor:
     """Moteur + onduleur, vue système."""
 
-    THERMAL_CAPACITY_J_PER_K = 12_000.0  # ~équivalent à un moteur 50 kg
-    THERMAL_LOSS_W_PER_K = 35.0          # refroidissement air forcé
+    THERMAL_CAPACITY_J_PER_K = 18_000.0  # moteur ~60 kg + carter alu
+    THERMAL_LOSS_W_PER_K = 220.0         # refroidissement liquide ~aérospatial
 
     def __init__(self, params: MotorParams):
         self.params = params
